@@ -9,6 +9,10 @@ It downloads real monthly prices for aluminium, copper, nickel, steel and plasti
 in SQLite, forecasts them with a scikit-learn model, and shows a should-cost breakdown for a part
 on a small web page. It runs with one Docker command.
 
+![Dashboard with material prices and forecast](docs/dashboard.png)
+
+![Should-cost breakdown for an aluminium control arm](docs/should-cost.png)
+
 ## Why
 
 Buyers and cost engineers need to know whether a supplier's price is fair, and what happens to it when
