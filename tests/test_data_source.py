@@ -1,13 +1,18 @@
 import pytest
 
 from app.config import Material
-from app.data_source import parse_fred_csv, to_usd_per_kg
+from app.data_source import parse_observations, to_usd_per_kg
 
-CSV = "observation_date,PALUMUSDM\n2004-12-01,1800\n2024-01-01,2200.5\n2024-02-01,.\n2024-03-01,2300\n"
+PAYLOAD = {"observations": [
+    {"date": "2004-12-01", "value": "1800"},
+    {"date": "2024-01-01", "value": "2200.5"},
+    {"date": "2024-02-01", "value": "."},
+    {"date": "2024-03-01", "value": "2300"},
+]}
 
 
 def test_parse_skips_missing_and_old_values():
-    assert parse_fred_csv(CSV) == [("2024-01", 2200.5), ("2024-03", 2300.0)]
+    assert parse_observations(PAYLOAD) == [("2024-01", 2200.5), ("2024-03", 2300.0)]
 
 
 def test_price_series_converted_to_kg():

@@ -19,7 +19,7 @@ overhead and profit, so you can see the cost drivers and argue about each of the
 
 | Part | Technology | File |
 |---|---|---|
-| Downloads monthly material prices from a public API | `httpx`, FRED CSV API | `app/data_source.py` |
+| Downloads monthly material prices from a public API | `httpx`, FRED REST API | `app/data_source.py` |
 | Stores them, one row per material and month | SQLite | `app/database.py` |
 | Calculates a should-cost breakdown for a part | Python, Pydantic | `app/cost_model.py` |
 | Forecasts prices 6 months ahead and checks the model against a baseline | scikit-learn (Ridge regression), NumPy | `app/forecast.py` |
@@ -29,6 +29,13 @@ overhead and profit, so you can see the cost drivers and argue about each of the
 | Tests on every push | pytest, GitHub Actions | `tests/`, `.github/workflows/` |
 
 ## Quick start
+
+The price data comes from the FRED API, which needs a free key. Create a FRED account and request a key at
+https://fredaccount.stlouisfed.org/apikeys (it takes a minute), then put it in a `.env` file:
+
+```bash
+cp .env.example .env    # then paste your key after FRED_API_KEY=
+```
 
 With Docker:
 
@@ -43,6 +50,7 @@ Without Docker (Python 3.11+):
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
+export FRED_API_KEY=your_key_here
 python -m app.ingest           # download prices into data/cost_lens.db
 uvicorn app.main:app --reload  # start the web app
 pytest                         # run the tests
@@ -55,8 +63,8 @@ To turn on the AI briefing, set an Anthropic API key before starting: `export AN
 
 ### 1. Data
 
-All prices come from [FRED](https://fred.stlouisfed.org/) (Federal Reserve Bank of St. Louis), which
-offers a free CSV download per series, no API key needed.
+All prices come from the [FRED API](https://fred.stlouisfed.org/docs/api/fred/) (Federal Reserve Bank
+of St. Louis), a free REST API that returns each series as JSON.
 
 | Material | FRED series | Source and unit |
 |---|---|---|

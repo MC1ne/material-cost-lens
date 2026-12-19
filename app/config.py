@@ -41,7 +41,7 @@ MATERIALS: dict[str, Material] = {
     ]
 }
 
-FRED_CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+FRED_API_URL = "https://api.stlouisfed.org/fred/series/observations"
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = Path(os.environ.get("COST_LENS_DB", BASE_DIR / "data" / "cost_lens.db"))

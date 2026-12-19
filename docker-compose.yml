@@ -4,6 +4,8 @@ services:
     ports:
       - "8000:8000"
     environment:
+      # Required: free key from https://fredaccount.stlouisfed.org/apikeys
+      - FRED_API_KEY=${FRED_API_KEY:?Set FRED_API_KEY in .env}
       # Optional: enables the AI briefing button
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
     volumes:
