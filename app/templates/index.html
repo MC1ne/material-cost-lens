@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Material Cost Lens</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Material Cost Lens</h1>
+    <p>Should-cost estimates for car parts from live material prices, with a 6-month ML forecast.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Material prices</h2>
+      <div id="price-tiles" class="tiles"></div>
+      <label>Material
+        <select id="material-select">
+          {% for key, m in materials.items() %}<option value="{{ key }}">{{ m.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <canvas id="price-chart" height="110"></canvas>
+      <p id="model-quality" class="note"></p>
+    </section>
+
+    <section class="card">
+      <h2>Part should-cost</h2>
+      <label>Example part <select id="part-select"></select></label>
+      <textarea id="part-json" rows="14" spellcheck="false"></textarea>
+      <button id="calc-btn">Calculate</button>
+      {% if ai_enabled %}<button id="ai-btn" class="secondary">AI negotiation briefing</button>{% endif %}
+      <div id="cost-result"></div>
+      <p id="ai-result" class="ai"></p>
+    </section>
+  </main>
+
+  <footer>
+    Data: IMF commodity prices and US Producer Price Indices via FRED (Federal Reserve Bank of St. Louis).
+    Process rates, overheads and steel/plastic anchor prices are assumptions. See the README.
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
